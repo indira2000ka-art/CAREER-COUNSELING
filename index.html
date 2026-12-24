@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПУТЬ · Профориентация · IELTS · SAT · CSCA · HSK · ИИ</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Модальное окно выбора языка при старте -->
+<div id="langModal" class="lang-modal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+  <div class="lang-modal-card">
+    <div class="logo-badge" style="margin:0 auto 14px;width:44px;height:44px;font-size:20px;">П</div>
+    <h2 id="langModalTitle" style="margin-bottom:6px;">Выбери язык / Тілді таңдаңыз</h2>
+    <p style="color:var(--ink-soft);margin-bottom:22px;font-size:13.5px;">
+      Профтест (63 вопроса), выбор Китая и персональные советы ИИ будут на выбранном языке.
+    </p>
+    <div class="lang-modal-actions">
+      <button type="button" class="btn btn-primary" onclick="PUT.setLang('ru')">Русский</button>
+      <button type="button" class="btn btn-indigo" onclick="PUT.setLang('kz')">Қазақша</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo"><span class="logo-badge">П</span><span>ПУТЬ</span></a>
+    <div class="nav-links">
+      <a href="#professions">Профессии</a>
+      <a href="#explorer">Вузы</a>
+      <a href="#diagnostic">Профтест</a>
+      <a href="#ielts">IELTS</a>
+      <a href="#sat-full">SAT</a>
+      <a href="#hsk-full" id="navHskLink">HSK</a>
+      <a href="#csca-full">CSCA</a>
+      <a href="#ai-summary">ИИ</a>
+      <div class="lang-switch" aria-label="Язык">
+        <button type="button" id="langBtnRu" class="lang-pill active" onclick="PUT.setLang('ru')">RU</button>
+        <button type="button" id="langBtnKz" class="lang-pill" onclick="PUT.setLang('kz')">ҚАЗ</button>
+      </div>
+      <button type="button" class="btn btn-dark nav-chat-btn" onclick="PUT.ai.toggle(true)">✨ ИИ-чат</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="pill">Мега-тренажёр поступления · 2026</div>
+      <h1>Профтест 63 вопроса, <span>IELTS 2:45</span>, SAT 54+54, CSCA 4×48, HSK 90</h1>
+      <p class="hero-lead">
+        Три профориентационных теста (RU / ҚАЗ) по методологиям RIASEC, Big Five и Шейна, каталог 200+ вузов мира,
+        полноценные симуляторы IELTS, Digital SAT, CSCA и HSK со звуком, разбор ошибок и персональный ИИ-навигатор.
+      </p>
+      <div class="hero-actions">
+        <a href="#diagnostic" class="btn btn-primary">Профтест 63</a>
+        <a href="#ielts" class="btn btn-indigo">IELTS 2:45</a>
+        <a href="#sat-full" class="btn btn-warm">SAT 54+54</a>
+        <a href="#hsk-full" id="heroHskBtn" class="btn btn-dark">HSK 90</a>
+        <a href="#csca-full" class="btn btn-outline">CSCA 4×48</a>
+        <a href="#ai-summary" class="btn btn-primary">ИИ-навигатор</a>
+      </div>
+      <div class="hero-metrics">
+        <div><div class="metric-val">63 вопроса</div><div class="metric-lbl">3 теста · RU / ҚАЗ</div></div>
+        <div><div class="metric-val">IELTS 2:45</div><div class="metric-lbl">4 секции · band 0–9</div></div>
+        <div><div class="metric-val">CSCA 4×48</div><div class="metric-lbl">60 мин × предмет</div></div>
+        <div><div class="metric-val">HSK 90</div><div class="metric-lbl">5 разделов + звук</div></div>
+      </div>
+    </div>
+    <aside class="roadmap-card">
+      <h3 style="margin-bottom:12px;">Как работает личный ИИ-консультант</h3>
+      <div class="road-step"><div class="road-num">1</div><div><strong>Анализ профиля</strong><span>Изучает мышление, академию, баллы SAT/IELTS и цели.</span></div></div>
+      <div class="road-step"><div class="road-num">2</div><div><strong>Подбор вузов</strong><span>Фильтрует 200+ университетов по направлению, стране и бюджету.</span></div></div>
+      <div class="road-step"><div class="road-num">3</div><div><strong>Маршрут экзаменов</strong><span>Направляет в SAT, IELTS, а при выборе Китая — в HSK и CSCA.</span></div></div>
+      <div class="road-step"><div class="road-num">4</div><div><strong>Разбор и план</strong><span>Проверяет ответы, показывает ошибки и формирует план подготовки.</span></div></div>
+    </aside>
+  </div>
+</header>
+
+<section id="professions">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Гид по направлениям</span>
+      <h2>6 направлений профессий</h2>
+      <p>Нажми на направление, чтобы сразу отфильтровать университеты в каталоге ниже.</p>
+    </div>
+    <div class="cards-grid" id="profGrid"></div>
+  </div>
+</section>
+
+<section id="explorer">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Каталог вузов</span>
+      <h2>Университеты мира</h2>
+      <p>Более 200 ведущих университетов по 6 направлениям с фильтрацией по региону и бюджету.</p>
+    </div>
+    <div class="explorer-controls">
+      <div class="filter-group">
+        <label for="filterSearch">Поиск</label>
+        <input type="text" id="filterSearch" placeholder="MIT, Tsinghua, КазНМУ...">
+      </div>
+      <div class="filter-group">
+        <label for="filterField">Направление</label>
+        <select id="filterField">
+          <option value="all">Все направления</option>
+          <option value="tech">IT и инженерия</option>
+          <option value="biz">Бизнес и финансы</option>
+          <option value="med">Медицина / ХимБио</option>
+          <option value="art">Дизайн и архитектура</option>
+          <option value="hum">Право и гум. науки</option>
+          <option value="prac">Энергетика и логистика</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterRegion">Регион</label>
+        <select id="filterRegion">
+          <option value="all">Все регионы</option>
+          <option value="kz">Казахстан</option>
+          <option value="cis">СНГ</option>
+          <option value="eu">Европа / UK</option>
+          <option value="na">США / Канада</option>
+          <option value="asia">Азия</option>
+          <option value="oce">Австралия / Океания</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterBudget">Бюджет</label>
+        <select id="filterBudget">
+          <option value="all">Любой бюджет</option>
+          <option value="1">Грант / госвуз / до $2k</option>
+          <option value="2">До $12k / гранты</option>
+          <option value="3">$10k–$35k</option>
+          <option value="4">$35k+</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline" id="resetFiltersBtn">Сброс</button>
+    </div>
+    <div id="catalogMeta" class="catalog-meta"></div>
+    <div class="cards-grid" id="uniGrid"></div>
+  </div>
+</section>
+
+<section id="diagnostic" style="background:var(--surface-warm);">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker" id="diagKicker">Профориентация · 3 теста · 63 вопроса</span>
+      <h2 id="diagHeading">Тест 1: мышление · Тест 2: академия · Тест 3: география и бюджет</h2>
+      <p id="diagSub">Можно выбрать до 2 вариантов ответа на каждый вопрос. В конце Теста 2 можно ввести свои баллы SAT и IELTS.</p>
+    </div>
+    <div class="pipeline-bar">
+      <div class="pipe-step active" id="pipe1">
+        <div class="pipe-badge">1</div>
+        <div><strong id="pipe1Title">Тест 1 (21)</strong><br><small id="pipe1Sub">Мышление и ценности</small></div>
+      </div>
+      <div class="pipe-step" id="pipe2">
+        <div class="pipe-badge">2</div>
+        <div><strong id="pipe2Title">Тест 2 (22)</strong><br><small id="pipe2Sub">Академия, SAT и IELTS</small></div>
+      </div>
+      <div class="pipe-step" id="pipe3">
+        <div class="pipe-badge">3</div>
+        <div><strong id="pipe3Title">Тест 3 (20)</strong><br><small id="pipe3Sub">География и финансы</small></div>
+      </div>
+    </div>
+    <div class="test-shell">
+      <div id="quizScreen">
+        <div class="progress-meta">
+          <span id="stageTitle"></span>
+          <span id="stepCounter"></span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <span class="q-hint" id="qHint"></span>
+        <h3 class="q-title" id="qTitle"></h3>
+        <div class="options-list" id="optionsList"></div>
+        <div class="micro-feedback" id="microFeedback"></div>
+        <div class="test-footer">
+          <button type="button" class="btn btn-outline" id="prevBtn" disabled>← Назад</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="skipInputBtn" style="display:none;">Пропустить →</button>
+            <button type="button" class="btn btn-primary" id="nextBtn" disabled>Далее →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="chinaScreen" class="china-screen" style="display:none;">
+        <div class="pill" style="margin-bottom:12px;">Финальный шаг выбора маршрута</div>
+        <h3 id="chinaTitle" style="margin-bottom:8px;">Хочешь учиться в Китае?</h3>
+        <p id="chinaDesc" style="color:var(--ink-soft);margin-bottom:20px;max-width:560px;margin-inline:auto;">
+          Если да — откроются экзамены HSK (90 заданий) и CSCA-китайский (48 вопросов). Если нет — мы их пропустим и сфокусируем маршрут на IELTS и SAT.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="chinaYesBtn" onclick="PUT.diagnostic.chooseChina('yes')">Да, хочу в Китай</button>
+          <button type="button" class="btn btn-outline" id="chinaNoBtn" onclick="PUT.diagnostic.chooseChina('no')">Нет, не хочу</button>
+        </div>
+      </div>
+
+      <div id="finalReport" style="display:none;">
+        <div class="banner-dark">
+          <span class="kicker" id="finalKicker">Профиль готов · 63 ответа</span>
+          <h3 id="finalTitle"></h3>
+          <p id="finalSummary"></p>
+          <div class="pills-row" id="finalPills"></div>
+        </div>
+        <div id="bigRecBox"></div>
+        <div id="aiAdviceBox"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="#ai-summary" class="btn btn-primary" onclick="PUT.ai.runNavigator()">К ИИ-навигатору →</a>
+          <button type="button" class="btn btn-outline" id="changeChinaBtn" onclick="PUT.diagnostic.showChinaChoice()">Изменить выбор Китая</button>
+          <button type="button" class="btn btn-dark" id="restartDiagBtn" onclick="PUT.diagnostic.restart()">Пройти заново</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ielts" style="background:#f5f7ff;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker" style="color:var(--indigo);">IELTS Academic · 2:45</span>
+      <h2>Listening → Reading (полный текст) → Writing → Speaking</h2>
+      <p>Таймер запускается при начале работы. Каждая секция оценивается по шкале Band 0–9 с расчётом общего балла IELTS.</p>
+    </div>
+    <div class="test-shell">
+      <div class="toolbar-row">
+        <div class="timer-pill" style="margin:0;">⏱ IELTS: <span id="ieltsTimer">02:45:00</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="ieltsTimerToggle" onclick="PUT.ielts.toggleTimer()">▶ Старт / Пауза</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="PUT.ielts.resetTimer()">↺ Сброс таймера</button>
+        </div>
+      </div>
+      <div class="tabs-row" id="ieltsTabs">
+        <button type="button" class="tab-btn active" data-itab="listening">1. Listening (8)</button>
+        <button type="button" class="tab-btn" data-itab="reading">2. Reading (8)</button>
+        <button type="button" class="tab-btn" data-itab="writing">3. Writing (4 темы)</button>
+        <button type="button" class="tab-btn" data-itab="speaking">4. Speaking (4 темы)</button>
+      </div>
+
+      <div id="itab-listening">
+        <div class="audio-controls">
+          <button type="button" class="btn btn-indigo" onclick="PUT.ielts.playAudio()">▶ Озвучить диалог (EN)</button>
+          <button type="button" class="btn btn-outline" onclick="PUT.ielts.stopAudio()">■ Стоп</button>
+          <button type="button" class="btn btn-outline" onclick="PUT.ielts.toggleTranscript()">📄 Текст аудио</button>
+        </div>
+        <div id="ieltsTranscript" class="reading-passage" style="display:none;"></div>
+        <div id="listeningQuestions"></div>
+        <div class="test-footer">
+          <span id="listeningFeedback" class="feedback-line"></span>
+          <button type="button" class="btn btn-indigo" onclick="PUT.ielts.checkListening()">Проверить Listening</button>
+        </div>
+      </div>
+
+      <div id="itab-reading" style="display:none;">
+        <div class="reading-passage" id="ieltsPassage"></div>
+        <div id="readingQuestions"></div>
+        <div class="test-footer">
+          <span id="readingFeedback" class="feedback-line"></span>
+          <button type="button" class="btn btn-indigo" onclick="PUT.ielts.checkReading()">Проверить Reading</button>
+        </div>
+      </div>
+
+      <div id="itab-writing" style="display:none;">
+        <label for="writingTopic" class="field-label">Выберите тему IELTS Writing Task 2:</label>
+        <select class="topic-select" id="writingTopic"></select>
+        <div id="writingPromptBox" class="prompt-card"></div>
+        <textarea class="writing-area" id="writingInput" placeholder="Write your IELTS Academic Task 2 essay (250+ words recommended, structured in paragraphs with clear arguments and examples)..."></textarea>
+        <div class="word-counter" id="writingWordCount">Слов: 0</div>
+        <div class="test-footer">
+          <span id="writingFeedback" class="feedback-line"></span>
+          <button type="button" class="btn btn-indigo" onclick="PUT.ielts.checkWriting()">Проверить Writing (band 0–9)</button>
+        </div>
+      </div>
+
+      <div id="itab-speaking" style="display:none;">
+        <label for="speakingTopic" class="field-label">Выберите тему IELTS Speaking (эссе-ответ):</label>
+        <select class="topic-select" id="speakingTopic"></select>
+        <div id="speakingPromptBox" class="prompt-card"></div>
+        <textarea class="writing-area" id="speakingInput" placeholder="Write a detailed Speaking Part 2/3 response (180+ words recommended, use linking phrases, examples, and personal reasoning)..."></textarea>
+        <div class="word-counter" id="speakingWordCount">Слов: 0</div>
+        <div class="test-footer">
+          <span id="speakingFeedback" class="feedback-line"></span>
+          <button type="button" class="btn btn-indigo" onclick="PUT.ielts.checkSpeaking()">Проверить Speaking (band 0–9)</button>
+        </div>
+      </div>
+
+      <div class="banner-dark" style="margin-top:16px;display:none;" id="ieltsResult"></div>
+    </div>
+  </div>
+</section>
+
+<section id="sat-full" style="background:#fffbeb;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker" style="color:var(--warm);">Digital SAT · 108 уникальных заданий</span>
+      <h2>54 Reading & Writing (64 мин) + 54 Math (70 мин)</h2>
+      <p>Задания идут от лёгких (🟢 1–18) к средним (🟡 19–36) и сложным (🔴 37–54). Варианты ответов перемешаны, после проверки доступен разбор ошибок.</p>
+    </div>
+    <div class="test-shell">
+      <div class="toolbar-row">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="timer-pill" style="margin:0;">⏱ SAT (<span id="satTimerLabel">R&W</span>): <span id="satCountdown">64:00</span></div>
+          <button type="button" class="btn btn-outline btn-sm" id="satTimerBtn" onclick="PUT.sat.toggleTimer()">▶ Старт / Пауза</button>
+          <span id="satProgressBadge" class="small-badge">Отвечено: 0/54</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="tab-btn active" id="satTabRw" onclick="PUT.sat.switchTab('rw')">R&W (54 · 64 мин)</button>
+          <button type="button" class="tab-btn" id="satTabMath" onclick="PUT.sat.switchTab('math')">Math (54 · 70 мин)</button>
+          <button type="button" class="btn btn-warm" onclick="PUT.sat.finish()">Оценить SAT (400–1600)</button>
+        </div>
+      </div>
+      <div id="satFullList" class="scroll-box"></div>
+      <div id="satFullResult" style="display:none;margin-top:14px;" class="banner-dark"></div>
+      <div id="satReviewBox" style="display:none;margin-top:12px;"></div>
+    </div>
+  </div>
+</section>
+
+<section id="hsk-full" style="background:#fef2f2;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker" style="color:#991b1b;">HSK · Китай · 90 уникальных заданий</span>
+      <h2>Аудирование (со звуком), чтение, письмо, говорение и перевод</h2>
+      <p>Озвучка воспроизводит китайские слова голосом (`zh-CN`). ИИ проверяет все 5 разделов и оценивает уровень HSK.</p>
+    </div>
+    <div class="test-shell">
+      <div class="tabs-row" id="hskTabs">
+        <button type="button" class="tab-btn active" data-htab="listen" onclick="PUT.hsk.switchTab('listen')">Аудирование (30)</button>
+        <button type="button" class="tab-btn" data-htab="read" onclick="PUT.hsk.switchTab('read')">Чтение (30)</button>
+        <button type="button" class="tab-btn" data-htab="write" onclick="PUT.hsk.switchTab('write')">Письмо (15)</button>
+        <button type="button" class="tab-btn" data-htab="speak" onclick="PUT.hsk.switchTab('speak')">Говорение (10)</button>
+        <button type="button" class="tab-btn" data-htab="trans" onclick="PUT.hsk.switchTab('trans')">Перевод (5)</button>
+      </div>
+      <div id="hskFullList" class="scroll-box"></div>
+      <div class="test-footer" style="margin-top:14px;">
+        <span id="hskFeedback" class="feedback-line"></span>
+        <button type="button" class="btn" style="background:#991b1b;color:#fff;" onclick="PUT.hsk.grade()">Проверить 90 заданий</button>
+      </div>
+      <div id="hskReviewBox" style="display:none;margin-top:12px;"></div>
+    </div>
+  </div>
+</section>
+
+<section id="csca-full" style="background:#f0fdf4;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker" style="color:#166534;">CSCA · 4 предмета × 48 вопросов (192 задания)</span>
+      <h2>Математика, химия, биология, китайский · 60 минут на предмет · 0–100 баллов</h2>
+      <p>У каждого предмета независимый таймер на 60 минут, перемешанные варианты ответов и разбор ошибок после завершения.</p>
+    </div>
+    <div class="test-shell">
+      <div class="tabs-row" id="cscaTabs">
+        <button type="button" class="tab-btn active" data-ctab="math" onclick="PUT.csca.switchTab('math')">Математика (48)</button>
+        <button type="button" class="tab-btn" data-ctab="chem" onclick="PUT.csca.switchTab('chem')">Химия (48)</button>
+        <button type="button" class="tab-btn" data-ctab="bio" onclick="PUT.csca.switchTab('bio')">Биология (48)</button>
+        <button type="button" class="tab-btn" data-ctab="chin" onclick="PUT.csca.switchTab('chin')">Китайский (48)</button>
+      </div>
+      <div class="toolbar-row">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="timer-pill" style="margin:0;">⏱ CSCA (<span id="cscaSubjectName">Математика</span>): <span id="cscaCountdown">60:00</span></div>
+          <span id="cscaProgressBadge" class="small-badge">Отвечено: 0/48</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" style="background:#166534;color:#fff;" id="cscaTimerBtn" onclick="PUT.csca.toggleTimer()">▶ Старт / Пауза 60:00</button>
+          <button type="button" class="btn" style="background:#14532d;color:#fff;" onclick="PUT.csca.finish()">Завершить предмет (0–100)</button>
+        </div>
+      </div>
+      <div id="cscaFullList" class="scroll-box"></div>
+      <div class="test-footer" style="margin-top:14px;">
+        <span id="cscaFeedback" class="feedback-line"></span>
+      </div>
+      <div id="cscaReviewBox" style="display:none;margin-top:12px;"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai-summary" style="background:#f0fdfa;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Финальный ИИ-навигатор и личная консультация</span>
+      <h2>Анализ всех результатов и маршрут поступления</h2>
+      <p>Все результаты сохраняются автоматически в браузере. Нажми «Полная консультация ИИ» для развёрнутой стратегии.</p>
+    </div>
+    <div class="test-shell">
+      <div class="ai-route-card">
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.85;">Рекомендация ИИ</div>
+          <h3 id="aiNextTitle" style="font-size:1.35rem;margin:4px 0;">Пройди профтест (63 вопроса)</h3>
+          <p id="aiNextReason" style="font-size:13.5px;opacity:.92;">ИИ определит твоё направление, вузы и оптимальный порядок экзаменов.</p>
+        </div>
+        <button type="button" class="btn btn-outline" style="background:#fff;color:#18181b;" onclick="PUT.ai.goToRecommended()">Перейти к тесту →</button>
+      </div>
+      <div class="grid-3">
+        <div class="info-box"><h4>Профиль</h4><ul id="aiSumProfile"></ul></div>
+        <div class="info-box"><h4>Баллы</h4><ul id="aiSumScores"></ul></div>
+        <div class="info-box"><h4>Следующий шаг</h4><ul id="aiSumPlan"></ul></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="PUT.ai.runNavigator()">Обновить анализ</button>
+        <button type="button" class="btn btn-warm" onclick="PUT.ai.fullConsultation()">🤖 Полная консультация ИИ</button>
+        <button type="button" class="btn btn-dark" onclick="PUT.ai.downloadReportTxt()">⬇ Скачать отчёт (.txt)</button>
+        <button type="button" class="btn btn-outline" onclick="PUT.resetAll()">↺ Сбросить весь прогресс</button>
+      </div>
+      <div id="fullConsultBox" style="margin-top:16px;"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">ПУТЬ · Мега-тренажёр поступления · Профтест 63 · IELTS · Digital SAT · CSCA · HSK · ИИ-консультант</div>
+</footer>
+
+<button type="button" class="ai-fab" onclick="PUT.ai.toggle()">✨ ИИ-чат</button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <strong>ИИ-консультант ПУТЬ</strong>
+    <button type="button" onclick="PUT.ai.toggle(false)" aria-label="Закрыть чат">×</button>
+  </div>
+  <div class="ai-quick-chips" id="aiQuickChips">
+    <button type="button" class="chip-btn" onclick="PUT.ai.askQuick('Какой тест мне сдать дальше?')">Что сдать?</button>
+    <button type="button" class="chip-btn" onclick="PUT.ai.askQuick('Подбери мне вузы и гранты')">Вузы и гранты</button>
+    <button type="button" class="chip-btn" onclick="PUT.ai.askQuick('Разбери мои баллы и слабые места')">Разбор баллов</button>
+    <button type="button" class="chip-btn" onclick="PUT.ai.askQuick('Составь план подготовки на 6 месяцев')">План подготовки</button>
+  </div>
+  <div class="ai-messages" id="aiMessages"></div>
+  <div class="ai-input-row">
+    <input type="text" id="aiInput" placeholder="Спроси про вузы, гранты, SAT, IELTS, CSCA..." onkeydown="if(event.key==='Enter')PUT.ai.send()">
+    <button type="button" class="btn btn-primary" style="padding:8px 12px;" onclick="PUT.ai.send()">→</button>
+  </div>
+</div>
+
+<!-- Состояние и утилиты -->
+<script defer src="js/state.js"></script>
+<!-- Банки данных -->
+<script defer src="js/data/universities.js"></script>
+<script defer src="js/data/diagnostic-ru.js"></script>
+<script defer src="js/data/diagnostic-kz.js"></script>
+<script defer src="js/data/ielts-data.js"></script>
+<script defer src="js/data/sat-data.js"></script>
+<script defer src="js/data/hsk-data.js"></script>
+<script defer src="js/data/csca-data.js"></script>
+<!-- Функциональные модули -->
+<script defer src="js/modules/catalog.js"></script>
+<script defer src="js/modules/diagnostic.js"></script>
+<script defer src="js/modules/ielts.js"></script>
+<script defer src="js/modules/sat.js"></script>
+<script defer src="js/modules/hsk.js"></script>
+<script defer src="js/modules/csca.js"></script>
+<script defer src="js/modules/ai-advisor.js"></script>
+<script defer src="js/modules/main.js"></script>
+</body>
+</html>
